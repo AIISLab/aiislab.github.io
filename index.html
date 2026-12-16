@@ -9,35 +9,74 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="site.css?v=3">
   <style>
-    main { max-width: 61rem; margin: auto; }
-    main a { overflow-wrap: anywhere; }
+    main { max-width: 59rem; margin: clamp(2rem, 4.5vw, 3.5rem) auto 3.5rem; }
     main p { margin: 0; text-wrap: pretty; }
     .intro {
-      margin: clamp(1.75rem, 3.5vw, 3rem) auto clamp(2.5rem, 5vw, 4rem);
-      text-align: center;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-bottom: 2rem;
     }
-    h1 {
-      font-size: clamp(1.8rem, 3.6vw, 2.75rem);
-      max-width: 19em;
-      margin: auto;
-    }
-    .intro p { margin-top: 1rem; color: var(--muted); text-wrap: balance; }
-    h2 {
+    h1, .talks h2, .funding h2, .join h2 {
+      font: normal clamp(1.8rem, 3vw, 2.15rem)/1.12 Georgia, serif;
+      letter-spacing: -0.03em;
       margin: 0;
-      font: normal clamp(1.35rem, 2.35vw, 1.65rem)/1.15 Georgia, serif;
-      letter-spacing: -0.025em;
+    }
+    .intro p { color: var(--muted); font-size: 0.96rem; }
+    .areas { display: grid; gap: clamp(2rem, 4vw, 2.75rem); }
+    .areas section {
+      display: grid;
+      grid-template-columns: 17% 1fr;
+      grid-template-rows: auto 1fr;
+      gap: 0.8rem 3.75%;
+    }
+    .areas img {
+      grid-row: span 2;
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .areas h2 {
+      margin: 0;
+      font: normal clamp(1.4rem, 2.4vw, 1.65rem)/1.15 Georgia, serif;
+      letter-spacing: -0.02em;
       text-wrap: balance;
     }
-    .areas { display: grid; gap: 2rem; }
-    .areas section, .talks, .join {
+    dl {
+      display: grid;
+      grid-template-columns: 11rem 1fr;
+      gap: 0.5rem 1.3rem;
+      margin: 0;
+      align-content: start;
+      line-height: 1.45;
+    }
+    dt { font-weight: bold; color: var(--ink); }
+    dd { margin: 0; text-wrap: pretty; }
+    .areas dt a { text-decoration-color: #b3cbdd; }
+    .areas dt a:hover { text-decoration-color: currentColor; }
+    .funding, .talks, .join {
+      margin-top: clamp(3rem, 6vw, 4.5rem);
       display: grid;
       grid-template-columns: 34% 1fr;
-      gap: 0.55rem 3%;
+      gap: 1.25rem 5%;
     }
-    .areas p a { font-weight: bold; }
-    .talks, .join { margin-top: clamp(2.75rem, 6vw, 4.5rem); }
+    .funding { padding: 2rem 3%; background: #f2f6f9; }
+    .funding p { font-size: 0.925rem; line-height: 1.5; }
+    .funding strong {
+      display: block;
+      color: var(--red);
+      font: normal clamp(2rem, 3.7vw, 2.55rem)/1.15 Georgia, serif;
+      margin: 1rem 0 0.45rem;
+      font-variant-numeric: lining-nums;
+    }
+    .funding dl { grid-template-columns: 1fr max-content; align-self: center; }
+    .funding dt { font-weight: normal; }
+    .funding dd { font-weight: bold; font-variant-numeric: tabular-nums; text-align: right; }
     .talks { align-items: center; }
-    .talks h2 { font-size: 2rem; }
     .talks p { margin-top: 0.85rem; }
     .posters {
       display: grid;
@@ -50,12 +89,27 @@
       outline: 2px solid var(--blue);
       outline-offset: 3px;
     }
-    @media (width < 53rem) {
-      main { max-width: 40rem; }
-      .areas section, .talks, .join { grid-template-columns: 1fr; }
-      .talks { gap: 1.5rem; }
-      .areas { gap: 1.65rem; }
-      footer { text-align: left; max-width: 40rem; }
+    .join a { overflow-wrap: anywhere; }
+    @media (width < 56rem) {
+      main { max-width: 43rem; }
+      .areas section { grid-template-columns: 7rem 1fr; }
+      .areas dl { grid-template-columns: 10rem 1fr; gap: 0.65rem 1rem; }
+      .funding, .talks, .join { grid-template-columns: 1fr; }
+      .funding { padding: 1.5rem; }
+      .funding strong { margin-top: 0.5rem; }
+    }
+    @media (width < 46rem) {
+      .areas section { grid-template-columns: clamp(4.5rem, 18vw, 6.5rem) 1fr; gap: 1rem; }
+      .areas img { grid-row: auto; }
+      .areas h2 { align-self: center; }
+      .areas dl { grid-column: 1 / -1; }
+      .intro { flex-direction: column; }
+    }
+    @media (width < 34rem) {
+      .areas dl { grid-template-columns: 1fr; gap: 0.1rem; }
+      .areas dd + dt { margin-top: 0.65rem; }
+      .funding { padding: 1.25rem; }
+      .funding dl { font-size: 0.9rem; gap: 0.8rem; }
     }
   </style>
 </head>
@@ -75,50 +129,95 @@
 
   <main>
     <div class="intro">
-      <h1>Artificial Intelligence &amp; Intelligent Systems Laboratory</h1>
-      <p>Founded and directed by <a href="https://www.apanagopoulos.com/">Thanos Panagopoulos</a>
-        at California State University, Fresno.</p>
+      <h1>AI Research</h1>
+      <p>Lab founder and director <a href="https://www.apanagopoulos.com/">Thanos Panagopoulos</a></p>
     </div>
 
     <div class="areas" id="projects">
       <section id="energy">
-        <h2>AI and Energy Sustainability</h2>
-        <p><strong>RENES</strong> forecasts how much electricity solar panels and wind turbines
-          will produce. <strong>Thermocat</strong> and <strong>XBOS-DR</strong> studied ways
-          to manage energy use in homes and commercial buildings.
-          <a href="https://www.apanagopoulos.com/zerocontamination">ZeroContamination</a>
-          uses computer vision to spot contaminated paper and cardboard in city recycling streams.</p>
+        <img src="energy.avif" width="556" height="526" alt="">
+        <h2>Energy and Sustainability</h2>
+        <dl>
+          <dt>RENES and RENES II</dt>
+          <dd>Forecasting electricity generation from wind and solar power.</dd>
+          <dt><a href="https://citris-uc.org/research/project/customer-controlled-price-mediated-automated-demand-response-commercial-buildings-xbos-dr/">XBOS-DR</a></dt>
+          <dd>Adjusting building energy use as electricity prices change.</dd>
+          <dt><a href="https://www.energy.ca.gov/sites/default/files/2024-04/CEC-500-2024-032.pdf">ThermoCat</a></dt>
+          <dd>A low-cost thermostat that learns household preferences.</dd>
+          <dt><a href="https://citris-uc.org/research/project/xbos-v/">XBOS-V</a></dt>
+          <dd>Scheduling electric vehicle charging at homes and businesses.</dd>
+          <dt><a href="https://www.apanagopoulos.com/zerocontamination">ZeroContamination</a></dt>
+          <dd>Detecting contaminated paper and cardboard in recycling.</dd>
+        </dl>
       </section>
 
       <section id="agriculture">
-        <h2>AI and Agriculture</h2>
-        <p><a href="https://www.apanagopoulos.com/ciwa">CIWA and CIWA+</a>
-          use thermal images of crop canopies to help growers decide when to irrigate.
-          <strong>Agr-IoT</strong> gives small farms a low-cost, open-source way to automate irrigation.</p>
+        <img src="agriculture.avif" width="556" height="526" alt="">
+        <h2>Agriculture</h2>
+        <dl>
+          <dt><a href="https://www.apanagopoulos.com/ciwa">CIWA</a></dt>
+          <dd>Estimating water stress in pistachio trees from thermal images.</dd>
+          <dt><a href="https://www.apanagopoulos.com/ciwa">CIWA+</a></dt>
+          <dd>Measuring water stress in tomatoes and other crops.</dd>
+          <dt>Agr-IoT</dt>
+          <dd>Low-cost irrigation automation for small farms.</dd>
+          <dt>iAgriculture DMS</dt>
+          <dd>Organizing field data for precision irrigation.</dd>
+          <dt>IoDB</dt>
+          <dd>Irrigation scheduling tools for groundwater agencies.</dd>
+        </dl>
       </section>
 
       <section id="discovery">
-        <h2>AI and Scientific Discovery</h2>
-        <p><a href="https://www.apanagopoulos.com/compactai">CompactAI</a>
-          predicts how powders behave as they are pressed into pharmaceutical tablets.
-          <strong>iGWAVE</strong> explored how machine learning could detect gravitational
-          waves from newborn neutron stars.</p>
+        <img src="discovery.avif" width="556" height="526" alt="">
+        <h2>Scientific Discovery</h2>
+        <dl>
+          <dt><a href="https://www.apanagopoulos.com/compactai">CompactAI</a></dt>
+          <dd>Modeling how powders compress into pharmaceutical tablets.</dd>
+          <dt><a href="https://arxiv.org/abs/1508.02064">iGWAVE</a></dt>
+          <dd>Detecting simulated gravitational wave signals from newborn neutron stars.</dd>
+        </dl>
       </section>
 
       <section id="preservation">
-        <h2>AI and Cultural Preservation</h2>
-        <p>With <a href="https://www.apanagopoulos.com/hibiki-ai">Hibiki-AI</a>,
-          students can ask questions about the incarceration of Japanese Americans
-          during World War II and trace the answers back to firsthand testimony.</p>
+        <img src="preservation.avif" width="556" height="526" alt="">
+        <h2>Cultural Preservation</h2>
+        <dl>
+          <dt><a href="https://www.apanagopoulos.com/hibiki-ai">Hibiki-AI</a></dt>
+          <dd>Answering questions with testimony from Japanese Americans incarcerated during World War II.</dd>
+          <dt><a href="https://aiislab.github.io/greek-music-atlas/">Greek Music Atlas</a></dt>
+          <dd>Interactive maps and audio examples of Greek musical traditions.</dd>
+        </dl>
       </section>
 
       <section id="society">
-        <h2>AI and Society</h2>
-        <p><strong>ROLLAM</strong> studied how to test and improve the reliability of
-          large language models. <strong>ORCHID</strong> examined
-          how people and software agents work together in disaster response and citizen science.</p>
+        <img src="society.avif" width="612" height="452" alt="">
+        <h2>Society</h2>
+        <dl>
+          <dt>ROLLAM</dt>
+          <dd>Testing and improving the reliability of large language models.</dd>
+          <dt><a href="https://www.southampton.ac.uk/research/projects/human-agent-collectives-orchid">ORCHID</a></dt>
+          <dd>How people work with software agents during disasters and in citizen science.</dd>
+        </dl>
       </section>
     </div>
+
+    <section class="funding" id="funding" aria-labelledby="funding-heading">
+      <div>
+        <h2 id="funding-heading">Research Funding</h2>
+        <p><strong>$2,475,678</strong> Total value of Thanos Panagopoulos’s PI and co-PI awards
+          through December 2026, including in-kind software support.</p>
+      </div>
+      <dl aria-label="Award totals by sponsor">
+        <dt>National Science Foundation</dt><dd>$1,498,677</dd>
+        <dt>Agricultural Research Institute</dt><dd>$476,001</dd>
+        <dt>Simio (in-kind software)</dt><dd>$216,000</dd>
+        <dt>California Learning Lab</dt><dd>$142,000</dd>
+        <dt>Google and CAHSI</dt><dd>$80,000</dd>
+        <dt>California State University, Fresno</dt><dd>$33,000</dd>
+        <dt>California Energy Commission via UC Berkeley</dt><dd>$30,000</dd>
+      </dl>
+    </section>
 
     <section class="talks">
       <div>
@@ -144,16 +243,11 @@
     <section class="join">
       <h2>Work with us</h2>
       <p>We welcome undergraduate and graduate students. To ask about
-        <a href="https://www.apanagopoulos.com/">research opportunities</a>,
+        <a href="https://www.apanagopoulos.com/#research">research opportunities</a>,
         email <a href="mailto:apanagopoulos@mail.fresnostate.edu">apanagopoulos@mail.fresnostate.edu</a>
         with a project or question that interests you.</p>
     </section>
   </main>
 
-  <footer>
-    Our research has received support from the National Science Foundation, Google/CAHSI,
-    the California Learning Lab, the California Energy Commission, the Agricultural
-    Research Institute and California State University, Fresno.
-  </footer>
 </body>
 </html>
