@@ -45,7 +45,7 @@ a:hover { color: var(--red); }
 
 .brand img {
   display: block;
-  width: 9.5rem;
+  width: 15rem;
   height: auto;
 }
 
@@ -86,12 +86,13 @@ footer {
   text-align: center;
 }
 
-@media (max-width: 43rem) {
+@media (max-width: 47rem) {
   .site-header {
     flex-direction: column;
     padding: 0.75rem 0 0.5rem;
   }
-  .brand img { width: 8rem; }
+  .brand { width: min(12rem, 100%); }
+  .brand img { width: 100%; }
   nav {
     justify-content: center;
     gap: 0 clamp(0.5rem, 3.3vw, 1.5rem);
