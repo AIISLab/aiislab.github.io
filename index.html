@@ -1,51 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <meta
-    name="description"
-    content="Artificial Intelligence & Intelligent Systems Laboratory (AIIS) at California State University, Fresno."
-  />
-
-  <link rel="icon" type="image/png" href="favicon.png" />
-
-  <title>AIIS Lab | Artificial Intelligence & Intelligent Systems Laboratory</title>
-
-  <link rel="stylesheet" href="site.css?v=2" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIIS Lab | Artificial Intelligence &amp; Intelligent Systems Laboratory</title>
+  <meta name="description" content="Research at Fresno State’s AIIS Lab in energy sustainability, agriculture, scientific discovery, cultural preservation and society.">
+  <link rel="canonical" href="https://aiislab.github.io/">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="site.css?v=3">
   <style>
-    main {
-      max-width: 50rem;
-      margin: 3rem auto 0;
-    }
-
-    h1 { font-size: clamp(2rem, 4vw, 2.85rem); }
-
-    .university {
-      font-size: 1.15rem;
-      color: var(--muted);
-      margin: 0.75rem 0;
-    }
-
-    section {
-      margin-top: 2rem;
-      border-top: 1px solid var(--rule);
-      padding-top: 1.5rem;
-    }
-
-    section h2 {
-      font-size: 1.3rem;
-      margin: 0 0 0.75rem;
-    }
-
-    ul { padding-left: 1.5rem; }
-    li { margin-bottom: 0.7rem; }
-    a strong { color: inherit; }
+    main { max-width: 61rem; margin: auto; }
     main a { overflow-wrap: anywhere; }
-    .talk-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-    @media (max-width: 43rem) {
-      main { margin-top: 2rem; }
+    main p { margin: 0; text-wrap: pretty; }
+    .intro {
+      margin: clamp(1.75rem, 3.5vw, 3rem) auto clamp(2.5rem, 5vw, 4rem);
+      text-align: center;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+      max-width: 19em;
+      margin: auto;
+    }
+    .intro p { margin-top: 1rem; color: var(--muted); text-wrap: balance; }
+    h2 {
+      margin: 0;
+      font: normal clamp(1.35rem, 2.35vw, 1.65rem)/1.15 Georgia, serif;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+    .areas { display: grid; gap: 2rem; }
+    .areas section, .talks, .join {
+      display: grid;
+      grid-template-columns: 34% 1fr;
+      gap: 0.55rem 3%;
+    }
+    .areas p a { font-weight: bold; }
+    .talks, .join { margin-top: clamp(2.75rem, 6vw, 4.5rem); }
+    .talks { align-items: center; }
+    .talks h2 { font-size: 2rem; }
+    .talks p { margin-top: 0.85rem; }
+    .posters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(0.6rem, 1.75vw, 1.3rem);
+    }
+    .posters img { display: block; width: 100%; height: auto; }
+    .posters a { outline: 1px solid var(--rule); }
+    .posters a:hover, .posters a:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
+    }
+    @media (width < 53rem) {
+      main { max-width: 40rem; }
+      .areas section, .talks, .join { grid-template-columns: 1fr; }
+      .talks { gap: 1.5rem; }
+      .areas { gap: 1.65rem; }
+      footer { text-align: left; max-width: 40rem; }
     }
   </style>
 </head>
@@ -57,236 +67,93 @@
     <nav aria-label="Main">
       <a href="./" aria-current="page">Home</a>
       <a href="talks.html">AI Talks</a>
-      <a href="https://www.apanagopoulos.com/">Projects</a>
+      <a href="https://www.apanagopoulos.com/#comp-mw1szlen">Projects</a>
       <a href="https://scholar.google.com/citations?hl=en&amp;user=ic-JGZQAAAAJ">Publications</a>
       <a href="https://github.com/AIISLab">GitHub</a>
     </nav>
   </header>
 
   <main>
-    <h1>Artificial Intelligence &amp; Intelligent Systems Laboratory</h1>
-    <p class="university">California State University, Fresno</p>
-    <p>
-      Founded and directed by
-      <a href="https://www.apanagopoulos.com/"><strong>Thanos Panagopoulos</strong></a>
-    </p>
+    <div class="intro">
+      <h1>Artificial Intelligence &amp; Intelligent Systems Laboratory</h1>
+      <p>Founded and directed by <a href="https://www.apanagopoulos.com/">Thanos Panagopoulos</a>
+        at California State University, Fresno.</p>
+    </div>
 
-    <section class="about">
+    <div class="areas" id="projects">
+      <section id="energy">
+        <h2>AI and Energy Sustainability</h2>
+        <p><strong>RENES</strong> forecasts how much electricity solar panels and wind turbines
+          will produce. <strong>Thermocat</strong> and <strong>XBOS-DR</strong> studied ways
+          to manage energy use in homes and commercial buildings.
+          <a href="https://www.apanagopoulos.com/zerocontamination">ZeroContamination</a>
+          uses computer vision to spot contaminated paper and cardboard in city recycling streams.</p>
+      </section>
 
-      <h2>About the Lab</h2>
+      <section id="agriculture">
+        <h2>AI and Agriculture</h2>
+        <p><a href="https://www.apanagopoulos.com/ciwa">CIWA and CIWA+</a>
+          use thermal images of crop canopies to help growers decide when to irrigate.
+          <strong>Agr-IoT</strong> gives small farms a low-cost, open-source way to automate irrigation.</p>
+      </section>
 
-      <p>
-        The Artificial Intelligence and Intelligent Systems (AIIS) Laboratory at
-        California State University, Fresno conducts interdisciplinary research
-        in artificial intelligence and intelligent systems, with an emphasis on
-        developing AI technologies with scientific and societal impact.
-      </p>
+      <section id="discovery">
+        <h2>AI and Scientific Discovery</h2>
+        <p><a href="https://www.apanagopoulos.com/compactai">CompactAI</a>
+          predicts how powders behave as they are pressed into pharmaceutical tablets.
+          <strong>iGWAVE</strong> explored how machine learning could detect gravitational
+          waves from newborn neutron stars.</p>
+      </section>
 
-      <ul>
+      <section id="preservation">
+        <h2>AI and Cultural Preservation</h2>
+        <p>With <a href="https://www.apanagopoulos.com/hibiki-ai">Hibiki-AI</a>,
+          students can ask questions about the incarceration of Japanese Americans
+          during World War II and trace the answers back to firsthand testimony.</p>
+      </section>
 
-        <li>
-          <strong>Machine Learning &amp; Intelligent Decision-Making:</strong>
-          deep learning, generative AI, reinforcement learning, optimization,
-          intelligent control, and multiagent systems.
-        </li>
+      <section id="society">
+        <h2>AI and Society</h2>
+        <p><strong>ROLLAM</strong> studied how to test and improve the reliability of
+          large language models. <strong>ORCHID</strong> examined
+          how people and software agents work together in disaster response and citizen science.</p>
+      </section>
+    </div>
 
-        <li>
-          <strong>AI for Sustainable Cyber-Physical Systems:</strong>
-          climate-smart agriculture, energy and smart buildings, transportation,
-          scientific computing, sensing, and the Internet of Things.
-        </li>
-
-        <li>
-          <strong>AI, Society &amp; Human Agency:</strong>
-          human–AI interaction, explainability, trustworthy AI, education,
-          public history, and the societal implications of AI and automation.
-        </li>
-
-      </ul>
-
-      <p>
-        <a
-          href="https://www.apanagopoulos.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <strong>Explore our research and projects →</strong>
+    <section class="talks">
+      <div>
+        <h2>AIIS AI Talks</h2>
+        <p>Our 2026 guests discussed AI and political power, digital surveillance
+          and the craft of game design.</p>
+        <p><a href="talks.html">Browse talks, posters and papers</a></p>
+        <p><a href="talks.html#ripcon">RIPCON 2020 recordings</a></p>
+      </div>
+      <div class="posters">
+        <a href="talks.html#ai-power-and-society">
+          <img src="ai-power-and-society.webp" width="748" height="968" alt="AI, Power and Society">
         </a>
-      </p>
-
-    </section>
-
-    <section>
-
-      <h2>Selected Projects</h2>
-
-      <ul>
-
-        <li>
-          <strong>
-            <a
-              href="https://www.apanagopoulos.com/hibiki-ai"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Hibiki-AI
-            </a>
-          </strong>:
-          a generative-AI platform for source-grounded, interactive historical
-          learning based on Japanese American incarceration testimony.
-        </li>
-
-        <li>
-          <strong>
-            <a
-              href="https://www.apanagopoulos.com/ciwa"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              CIWA &amp; CIWA+
-            </a>
-          </strong>:
-          machine learning, computer vision, and multimodal sensing for
-          intelligent precision irrigation and crop water-stress estimation.
-        </li>
-
-        <li>
-          <strong>
-            <a
-              href="https://www.apanagopoulos.com/compactai"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              CompactAI
-            </a>
-          </strong>:
-          hybrid machine-learning surrogate modeling for rapid scientific and
-          engineering simulation.
-        </li>
-
-        <li>
-          <strong>Agr-IoT</strong>:
-          low-cost, expandable, open-source Internet of Things infrastructure
-          for irrigation automation and sustainable agriculture.
-        </li>
-
-        <li>
-          <strong>ROLLAM</strong>:
-          research on improving and evaluating the robustness of large language
-          models.
-        </li>
-
-      </ul>
-
-      <p>
-        <a
-          href="https://www.apanagopoulos.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <strong>View the full project portfolio →</strong>
+        <a href="talks.html#ai-surveillance-and-cybersecurity">
+          <img src="ai-surveillance-and-cybersecurity.webp" width="748" height="968" alt="AI, Surveillance, and Cybersecurity">
         </a>
-      </p>
-
-    </section>
-
-    <section>
-
-      <h2>Research Outputs</h2>
-
-      <p>
-        AIIS research has resulted in peer-reviewed publications, open-source
-        software, interactive research systems, and datasets spanning artificial
-        intelligence, intelligent systems, sustainable computing, and AI for
-        science.
-      </p>
-
-      <p>
-
-        <a
-          href="https://scholar.google.com/citations?hl=en&amp;user=ic-JGZQAAAAJ"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <strong>Publications →</strong>
+        <a href="talks.html#game-design">
+          <img src="critical-hits.webp" width="748" height="968" alt="Critical Hits and the game design workshop">
         </a>
-
-        &nbsp;&nbsp;|&nbsp;&nbsp;
-
-        <a
-          href="https://github.com/AIISLab"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <strong>Software &amp; GitHub →</strong>
-        </a>
-
-      </p>
-
-    </section>
-
-    <section>
-      <h2>AI Talks Series</h2>
-      <p>
-        Our 2026 guests included economist Yanis Varoufakis, investigative journalist
-        Laurent Richard, Citizen Lab researcher Bill Marczak and game designer Hirokazu
-        Yasuhara. Research seminars covered safe exploration in machine learning and
-        sustainable tourism.
-      </p>
-      <p class="talk-links">
-        <a href="talks.html"><strong>Browse talks, posters and papers →</strong></a>
-        <a href="talks.html#ripcon">RIPCON 2020 recordings</a>
-      </p>
-    </section>
-
-    <section>
-
-      <h2>Research Support</h2>
-
-      <p>
-        Our research has been supported by the National Science Foundation (NSF),
-        Google/CAHSI, the California Learning Lab, the California Energy Commission,
-        the Agricultural Research Institute, and California State University,
-        Fresno.
-      </p>
-
+      </div>
     </section>
 
     <section class="join">
-
-      <h2>Interested in working with us?</h2>
-
-      <p>
-        AIIS welcomes motivated undergraduate and graduate students interested in
-        artificial intelligence, machine learning, generative AI, intelligent
-        systems, and interdisciplinary applications of AI.
-      </p>
-
-      <p>
-
-        <a
-          href="https://www.apanagopoulos.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <strong>Student research opportunities →</strong>
-        </a>
-
-        &nbsp;&nbsp;|&nbsp;&nbsp;
-
-        <a href="mailto:apanagopoulos@mail.fresnostate.edu">
-          <strong>Contact us →</strong>
-        </a>
-
-      </p>
-
+      <h2>Work with us</h2>
+      <p>We welcome undergraduate and graduate students. To ask about
+        <a href="https://www.apanagopoulos.com/">research opportunities</a>,
+        email <a href="mailto:apanagopoulos@mail.fresnostate.edu">apanagopoulos@mail.fresnostate.edu</a>
+        with a project or question that interests you.</p>
     </section>
   </main>
 
   <footer>
-    Artificial Intelligence &amp; Intelligent Systems Laboratory ·
-    California State University, Fresno
+    Our research has received support from the National Science Foundation, Google/CAHSI,
+    the California Learning Lab, the California Energy Commission, the Agricultural
+    Research Institute and California State University, Fresno.
   </footer>
-
 </body>
 </html>

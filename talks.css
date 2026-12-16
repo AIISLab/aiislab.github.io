@@ -1,9 +1,7 @@
-.intro { margin: clamp(2rem, 4vw, 3rem) 0 2.25rem; }
-
-.intro p {
-  font-size: 1.125rem;
-  margin: 0.7rem 0 0;
-  color: var(--muted);
+h1 {
+  margin: clamp(1.75rem, 3vw, 2.5rem) 0;
+  text-align: center;
+  font-size: clamp(2.2rem, 4.3vw, 3.1rem);
 }
 
 .section-title {
@@ -23,20 +21,58 @@
   flex-grow: 1;
 }
 
-.events, .seminars, .archive {
+.events, .seminars, .recordings {
   display: grid;
   gap: 2.5rem clamp(1.5rem, 3vw, 2.5rem);
 }
 
-.events { grid-template-columns: repeat(3, 1fr); }
-.seminars, .archive { grid-template-columns: repeat(2, 1fr); }
+.events, .recordings { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.seminars { grid-template-columns: repeat(2, 1fr); }
 section + section { margin-top: 3.5rem; }
 
 #ripcon { scroll-margin-top: 1.25rem; }
-.archive { row-gap: 1.5rem; }
-.archive ul { list-style: none; margin: 0; padding: 0; }
-.archive li + li { margin-top: 1rem; }
-.archive span { display: block; color: var(--muted); font-size: 0.9rem; }
+#ripcon p { max-width: 47rem; margin: 0.75rem 0 1.75rem; }
+.recordings {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  row-gap: 2rem;
+}
+.recordings a {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: bold;
+  line-height: 1.35;
+}
+.recordings a:hover { color: var(--red); text-decoration: underline; }
+.recordings li > span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.925rem;
+  margin-top: 0.35rem;
+}
+.thumbnail {
+  display: block;
+  position: relative;
+  margin-bottom: 0.85rem;
+}
+.thumbnail img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.thumbnail time {
+  position: absolute;
+  right: 0.4rem;
+  bottom: 0.4rem;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.8rem;
+  color: white;
+  background: rgb(0 0 0 / 85%);
+}
 
 article {
   display: flex;
@@ -106,6 +142,7 @@ article p {
 }
 
 @media (min-width: 40rem) and (width < 62rem) {
+  .recordings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .events { grid-template-columns: 1fr; }
   .events article {
     display: grid;
@@ -120,12 +157,7 @@ article p {
 
 @media (width < 40rem) {
   main { max-width: 26rem; margin: auto; }
-  .intro p { font-size: 1rem; }
-  .events, .seminars, .archive { grid-template-columns: 1fr; }
+  .events, .seminars, .recordings { grid-template-columns: 1fr; }
   h3 { font-size: 1.5rem; }
   .section-title { font-size: 0.78rem; }
-  .events article + article {
-    border-top: 1px solid var(--rule);
-    padding-top: 2.5rem;
-  }
 }
