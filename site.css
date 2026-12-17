@@ -87,14 +87,17 @@ footer {
   text-wrap: pretty;
 }
 
-@media (max-width: 36rem) {
+@media (max-width: 39rem) {
   .site-header { gap: 0.75rem; }
   nav {
-    gap: 0 clamp(0.5rem, 3.2vw, 1.5rem);
-    font-size: 0.875rem;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 0 clamp(1rem, 5vw, 2.5rem);
+    text-align: center;
+    font-size: clamp(0.875rem, 3.8vw, 1rem);
   }
 }
 
 @media (max-width: 23rem) {
-  nav { font-size: 0.8125rem; column-gap: 0.5rem; }
+  nav { column-gap: 5vw; }
 }

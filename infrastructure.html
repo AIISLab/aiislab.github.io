@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infrastructure | AIIS Lab at Fresno State</title>
+  <meta name="description" content="Research infrastructure at Fresno State’s AIIS Lab, including GPU servers, National Research Platform access, field imaging equipment and a shared workspace.">
+  <link rel="canonical" href="https://aiislab.github.io/infrastructure.html">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="site.css?v=4">
+  <style>
+    main { max-width: 56rem; margin: 0 auto 4rem; }
+    h1 {
+      margin: clamp(1.75rem, 3vw, 2.5rem) 0 clamp(2rem, 4vw, 3.25rem);
+      text-align: center;
+      font-size: clamp(2.2rem, 4.3vw, 3.1rem);
+    }
+    section {
+      display: grid;
+      grid-template-columns: 26% minmax(0, 1fr);
+      gap: 0.85rem 4%;
+      align-items: baseline;
+    }
+    section + section { margin-top: clamp(2rem, 4vw, 3rem); }
+    h2 {
+      font: normal clamp(1.55rem, 2.5vw, 1.85rem)/1.15 Georgia, serif;
+      letter-spacing: -0.025em;
+      margin: 0;
+      text-wrap: balance;
+    }
+    p { margin: 0; text-wrap: pretty; }
+    p + p { margin-top: 0.9rem; }
+    table {
+      width: 100%;
+      margin: 1.2rem 0;
+      border-collapse: collapse;
+      background: #f2f6f9;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td { padding: 0.65rem 1rem; }
+    thead { color: var(--muted); font-size: 0.88rem; }
+    thead th { border-bottom: 1px solid var(--rule); }
+    tbody th { color: var(--ink); white-space: nowrap; }
+    tbody td { text-wrap: balance; }
+    tr > :last-child { text-align: right; }
+    tbody td:last-child { white-space: nowrap; }
+    .links { display: flex; gap: 0.45rem 1.5rem; flex-wrap: wrap; }
+    @media (width < 54rem) {
+      main { max-width: 40rem; }
+      section { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (width < 37rem) {
+      table, thead { font-size: 0.875rem; }
+      th, td { padding: 0.65rem clamp(0.38rem, 1.8vw, 0.75rem); }
+      thead th { vertical-align: bottom; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="AIIS Lab home">
+      <img src="logo.png?v=2" width="800" height="290" alt="AIIS Lab, Fresno State">
+    </a>
+    <nav aria-label="Main">
+      <a href="./">Home</a>
+      <a href="talks.html">AI Talks</a>
+      <a href="infrastructure.html" aria-current="page">Infrastructure</a>
+      <a href="https://www.apanagopoulos.com/#comp-mw1szlen">Projects</a>
+      <a href="https://scholar.google.com/citations?hl=en&amp;user=ic-JGZQAAAAJ">Publications</a>
+      <a href="https://github.com/AIISLab">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Infrastructure</h1>
+
+    <section aria-labelledby="computing">
+      <h2 id="computing">Computing</h2>
+      <div>
+        <p>We train models and run simulations on two Dell Precision 7960 servers.
+          Each has an Intel Xeon w5-3423 processor and 48 GB of dedicated memory per GPU.</p>
+        <table aria-label="Dell Precision 7960 server configurations">
+          <thead>
+            <tr><th scope="col">Server</th><th scope="col">Graphics cards</th><th scope="col">System RAM</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">AIIS-1</th><td>2 × NVIDIA RTX 6000 Ada Generation</td><td>128 GB</td></tr>
+            <tr><th scope="row">AIIS-2</th><td>4 × NVIDIA RTX 6000 Ada Generation</td><td>512 GB</td></tr>
+          </tbody>
+        </table>
+        <p>The lab also has its original server, purchased with faculty startup funds.
+          For larger experiments, we have access to shared GPUs and storage through
+          the <a href="https://nrp.ai/">National Research Platform (NRP)</a>.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="field">
+      <h2 id="field">Field imaging</h2>
+      <div>
+        <p>We use a FLIR thermal camera to measure leaf temperatures and a drone
+          to photograph crops from above. Our Crop Irrigation Web-based Agent (CIWA)
+          combines thermal images, visible-light photographs and weather data to estimate
+          crop water stress.</p>
+        <p class="links">
+          <a href="https://www.apanagopoulos.com/ciwa">Pistachio and tomato datasets</a>
+          <a href="https://github.com/AIISLab/ciwa_webapp">CIWA source code</a>
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="workspace">
+      <h2 id="workspace">Lab workspace</h2>
+      <div>
+        <p>Students can work together at a shared table with lab laptops and use
+          the Dell Canvas pen display to sketch ideas and annotate images.</p>
+        <p>A microphone and green screen are available for recording podcasts,
+          interviews and video demonstrations.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
