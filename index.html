@@ -7,7 +7,7 @@
   <meta name="description" content="Explore Fresno State’s AIIS Lab research in machine learning, intelligent systems, sustainability, scientific discovery, cultural heritage and the societal impacts of AI.">
   <link rel="canonical" href="https://aiislab.github.io/">
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="site.css?v=5">
+  <link rel="stylesheet" href="site.css?v=6">
   <style>
     main { max-width: 59rem; margin: clamp(2rem, 4.5vw, 3.5rem) auto 3.5rem; }
     main p { margin: 0; text-wrap: pretty; }
@@ -67,6 +67,7 @@
       outline-offset: 3px;
     }
     .join a { overflow-wrap: anywhere; }
+    .join p + p { margin-top: 0.8rem; }
     @media (width < 56rem) {
       main { max-width: 43rem; }
       .research { grid-template-columns: 1fr; }
@@ -148,12 +149,24 @@
 
     <section class="join">
       <h2>Work with us</h2>
-      <p>We welcome undergraduate and graduate students. To ask about
-        <a href="https://www.apanagopoulos.com/#research">research opportunities</a>,
-        email <a href="mailto:apanagopoulos@mail.fresnostate.edu">apanagopoulos@mail.fresnostate.edu</a>
-        with a project or question that interests you.</p>
+      <div>
+        <p>We meet in <strong>IT 108</strong> in Fresno State’s Grosse Industrial Technology
+          building and online. Between meetings, lab members stay in touch through
+          our Discord server and Google Group.</p>
+        <p>We welcome undergraduate and graduate students. To ask about
+          <a href="https://www.apanagopoulos.com/#research">research opportunities</a>,
+          email <a href="mailto:apanagopoulos@mail.fresnostate.edu">apanagopoulos@mail.fresnostate.edu</a>
+          with a project or question that interests you.</p>
+      </div>
     </section>
   </main>
 
+  <footer class="site-footer">
+    <a class="footer-logo" href="./" aria-label="Back to AIIS Lab home">
+      <img src="logo-white.png" width="800" height="290" alt="AIIS Lab, Fresno State">
+    </a>
+    <a href="https://maps.fresnostate.edu/" aria-label="Fresno State campus map, IT 108">IT 108<span> · Fresno State</span></a>
+    <a href="mailto:apanagopoulos@mail.fresnostate.edu">Contact</a>
+  </footer>
 </body>
 </html>
