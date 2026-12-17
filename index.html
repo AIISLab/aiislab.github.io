@@ -39,26 +39,6 @@
       aspect-ratio: 1;
       object-fit: cover;
     }
-    .projects { margin-top: 0.8rem; }
-    summary {
-      width: fit-content;
-      padding: 0.3rem 0;
-      color: var(--blue);
-      font-weight: bold;
-      cursor: pointer;
-    }
-    summary:hover { color: var(--red); }
-    .projects dl {
-      display: grid;
-      grid-template-columns: 11rem 1fr;
-      gap: 0.65rem 1.5rem;
-      margin: 1rem 0 0;
-      line-height: 1.45;
-    }
-    dt { font-weight: bold; color: var(--ink); }
-    dd { margin: 0; text-wrap: pretty; }
-    dt a { text-decoration-color: #b3cbdd; }
-    dt a:hover { text-decoration-color: currentColor; }
     .funding, .talks, .join {
       margin-top: clamp(2.5rem, 5vw, 3.5rem);
       display: grid;
@@ -98,8 +78,6 @@
       .intro { flex-direction: column; }
       .intro p { font-size: 0.9rem; text-wrap: balance; }
       .photos img { aspect-ratio: 1.7; }
-      .projects dl { grid-template-columns: 1fr; gap: 0.1rem; }
-      dd + dt { margin-top: 0.7rem; }
       .funding { grid-template-columns: 1fr; padding: 1.25rem; }
     }
   </style>
@@ -135,44 +113,6 @@
         <img src="energy.avif" width="556" height="526" alt="">
       </div>
     </div>
-
-    <details class="projects" id="projects">
-      <summary>Project directory</summary>
-      <dl>
-        <dt>Agr-IoT</dt>
-        <dd>Low-cost irrigation automation for small farms.</dd>
-        <dt><a href="https://www.apanagopoulos.com/ciwa">CIWA</a></dt>
-        <dd>Estimating water stress in pistachio trees from thermal images.</dd>
-        <dt><a href="https://www.apanagopoulos.com/ciwa">CIWA+</a></dt>
-        <dd>Measuring water stress in tomatoes and other crops.</dd>
-        <dt><a href="https://www.apanagopoulos.com/compactai">CompactAI</a></dt>
-        <dd>Modeling how powders compress into pharmaceutical tablets.</dd>
-        <dt><a href="https://aiislab.github.io/greek-music-atlas/">Greek Music Atlas</a></dt>
-        <dd>Interactive maps and audio examples of Greek musical traditions.</dd>
-        <dt><a href="https://www.apanagopoulos.com/hibiki-ai">Hibiki-AI</a></dt>
-        <dd>Answering questions with testimony from Japanese Americans incarcerated during World War II.</dd>
-        <dt>iAgriculture DMS</dt>
-        <dd>Organizing field data for precision irrigation.</dd>
-        <dt><a href="https://arxiv.org/abs/1508.02064">iGWAVE</a></dt>
-        <dd>Detecting simulated gravitational wave signals from newborn neutron stars.</dd>
-        <dt>IoDB</dt>
-        <dd>Irrigation scheduling tools for groundwater agencies.</dd>
-        <dt><a href="https://www.southampton.ac.uk/research/projects/human-agent-collectives-orchid">ORCHID</a></dt>
-        <dd>How people work with software agents during disasters and in citizen science.</dd>
-        <dt>RENES and RENES II</dt>
-        <dd>Forecasting electricity generation from wind and solar power.</dd>
-        <dt>ROLLAM</dt>
-        <dd>Testing and improving the reliability of large language models.</dd>
-        <dt><a href="https://www.energy.ca.gov/sites/default/files/2024-04/CEC-500-2024-032.pdf">ThermoCat</a></dt>
-        <dd>A low-cost thermostat that learns household preferences.</dd>
-        <dt><a href="https://citris-uc.org/research/project/customer-controlled-price-mediated-automated-demand-response-commercial-buildings-xbos-dr/">XBOS-DR</a></dt>
-        <dd>Adjusting building energy use as electricity prices change.</dd>
-        <dt><a href="https://citris-uc.org/research/project/xbos-v/">XBOS-V</a></dt>
-        <dd>Scheduling electric vehicle charging at homes and businesses.</dd>
-        <dt><a href="https://www.apanagopoulos.com/zerocontamination">ZeroContamination</a></dt>
-        <dd>Detecting contaminated paper and cardboard in recycling.</dd>
-      </dl>
-    </details>
 
     <section class="funding" id="funding" aria-labelledby="funding-heading">
       <p class="scope"><strong>$2.48M</strong> in PI and co-PI awards</p>
