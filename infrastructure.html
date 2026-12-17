@@ -7,7 +7,7 @@
   <meta name="description" content="Research infrastructure at Fresno State’s AIIS Lab, including GPU servers, National Research Platform access, field imaging equipment and a shared workspace.">
   <link rel="canonical" href="https://aiislab.github.io/infrastructure.html">
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="site.css?v=6">
+  <link rel="stylesheet" href="site.css?v=7">
   <style>
     main { max-width: 56rem; margin: 0 auto 4rem; }
     h1 {
@@ -40,13 +40,22 @@
       text-align: left;
       font-variant-numeric: tabular-nums;
     }
-    th, td { padding: 0.65rem 1rem; }
+    th, td { padding: 0.8rem 0.85rem; vertical-align: top; }
     thead { color: var(--muted); font-size: 0.88rem; }
     thead th { border-bottom: 1px solid var(--rule); }
-    tbody th { color: var(--ink); white-space: nowrap; }
-    tbody td { text-wrap: balance; }
+    thead th:first-child { width: 34%; }
+    thead th:last-child { width: 27%; }
+    tbody th { color: var(--ink); }
+    table span { white-space: nowrap; }
+    td, tbody th { text-wrap: pretty; }
+    table small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.88em;
+      font-weight: normal;
+      margin-top: 0.2rem;
+    }
     tr > :last-child { text-align: right; }
-    tbody td:last-child { white-space: nowrap; }
     .links { display: flex; gap: 0.45rem 1.5rem; flex-wrap: wrap; }
     @media (width < 54rem) {
       main { max-width: 40rem; }
@@ -54,7 +63,7 @@
     }
     @media (width < 37rem) {
       table, thead { font-size: 0.875rem; }
-      th, td { padding: 0.65rem clamp(0.38rem, 1.8vw, 0.75rem); }
+      th, td { padding: 0.65rem clamp(0.32rem, 1.6vw, 0.75rem); }
       thead th { vertical-align: bottom; }
     }
   </style>
@@ -80,21 +89,29 @@
     <section aria-labelledby="computing">
       <h2 id="computing">Computing</h2>
       <div>
-        <p>We train models and run simulations on two Dell Precision 7960 servers.
-          Each has an Intel Xeon w5-3423 processor and 48 GB of dedicated memory per GPU.</p>
-        <table aria-label="Dell Precision 7960 server configurations">
+        <p>We train models and run simulations on three Dell Precision servers.</p>
+        <table aria-label="Lab server configurations">
           <thead>
-            <tr><th scope="col">Server</th><th scope="col">Graphics cards</th><th scope="col">System RAM</th></tr>
+            <tr><th scope="col">Server</th><th scope="col">Graphics cards</th><th scope="col">RAM &amp; storage</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">AIIS-1</th><td>2 × NVIDIA RTX 6000 Ada Generation</td><td>128 GB</td></tr>
-            <tr><th scope="row">AIIS-2</th><td>4 × NVIDIA RTX 6000 Ada Generation</td><td>512 GB</td></tr>
+            <tr>
+              <th scope="row">Dell Precision 7960<small>AIIS-1 · Intel Xeon <span>w5-3423</span></small></th>
+              <td>2 × NVIDIA RTX 6000 Ada Generation<small>48 GB per GPU</small></td>
+              <td>128 GB<small>1 TB NVMe SSD</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Dell Precision 7960<small>AIIS-2 · Intel Xeon <span>w5-3423</span></small></th>
+              <td>4 × NVIDIA RTX 6000 Ada Generation<small>48 GB per GPU</small></td>
+              <td>512 GB<small>1 TB NVMe SSD</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Dell Precision 5820<small>Intel Xeon <span>W-2145</span> <span>(8 cores)</span></small></th>
+              <td>NVIDIA Quadro RTX 5000<small>16 GB</small></td>
+              <td>256 GB <span>DDR4 ECC</span><small>2 × <span>1 TB SSDs</span></small></td>
+            </tr>
           </tbody>
         </table>
-        <p>We bought our first server, a <strong>Dell Precision 5820</strong>, with faculty
-          startup funds in 2020. Its original configuration included an eight-core
-          Intel Xeon W-2145, an NVIDIA Quadro RTX 5000 with 16 GB of
-          memory, 256 GB of DDR4 ECC RAM and two 1 TB SSDs.</p>
         <p>Our <strong>external GPU</strong> is a PNY GeForce RTX 2070 SUPER in a
           Sonnet eGFX Breakaway Box 550. For larger experiments, we have access to
           shared GPUs and storage through the <a href="https://nrp.ai/">National Research Platform (NRP)</a>.</p>
