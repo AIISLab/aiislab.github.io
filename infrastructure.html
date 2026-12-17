@@ -29,7 +29,15 @@
       text-wrap: balance;
     }
     p { margin: 0; text-wrap: pretty; }
-    p + p { margin-top: 0.9rem; }
+    dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: 8.25rem minmax(0, 1fr);
+      gap: 0.85rem 1.25rem;
+    }
+    dt { color: var(--ink); font-weight: bold; }
+    dd { margin: 0; text-wrap: pretty; }
+    p + dl { margin-top: 1.2rem; }
     table {
       width: 100%;
       margin: 1.2rem 0;
@@ -56,12 +64,13 @@
       margin-top: 0.2rem;
     }
     tr > :last-child { text-align: right; }
-    .links { display: flex; gap: 0.45rem 1.5rem; flex-wrap: wrap; }
     @media (width < 54rem) {
       main { max-width: 40rem; }
       section { grid-template-columns: minmax(0, 1fr); }
     }
     @media (width < 37rem) {
+      dl { grid-template-columns: 1fr; gap: 0.15rem; }
+      dd + dt { margin-top: 0.65rem; }
       table, thead { font-size: 0.875rem; }
       th, td { padding: 0.65rem clamp(0.32rem, 1.6vw, 0.75rem); }
       thead th { vertical-align: bottom; }
@@ -112,35 +121,45 @@
             </tr>
           </tbody>
         </table>
-        <p>Our <strong>external GPU</strong> is a PNY GeForce RTX 2070 SUPER in a
-          Sonnet eGFX Breakaway Box 550. For larger experiments, we have access to
-          shared GPUs and storage through the <a href="https://nrp.ai/">National Research Platform (NRP)</a>.</p>
+        <dl>
+          <dt>External GPU</dt>
+          <dd>PNY GeForce RTX 2070 SUPER in a Sonnet eGFX Breakaway Box 550 enclosure</dd>
+          <dt>Shared GPUs</dt>
+          <dd>Access to GPU clusters and storage through the
+            <a href="https://nrp.ai/">National Research Platform (NRP)</a></dd>
+        </dl>
       </div>
     </section>
 
     <section aria-labelledby="field">
       <h2 id="field">Field imaging</h2>
-      <div>
-        <p>We use a FLIR thermal camera to measure leaf temperatures and an
-          Aurelia X6 Standard drone for aerial imaging. Our Crop Irrigation Web-based Agent (CIWA)
-          combines thermal images, visible-light photographs and weather data to estimate
-          crop water stress.</p>
-        <p class="links">
-          <a href="https://www.apanagopoulos.com/ciwa">Pistachio and tomato datasets</a>
-          <a href="https://github.com/AIISLab/ciwa_webapp">CIWA source code</a>
-        </p>
-      </div>
+      <dl>
+        <dt>Thermal camera</dt>
+        <dd>FLIR camera for measuring leaf temperatures in the field</dd>
+        <dt>Drone</dt>
+        <dd>Aurelia X6 Standard for aerial imaging of crops</dd>
+      </dl>
     </section>
 
     <section aria-labelledby="workspace">
       <h2 id="workspace">Inside IT 108</h2>
       <div>
-        <p>Our lab is in room 108 of the Grosse Industrial Technology building
-          at Fresno State. Students work together at a shared table with lab laptops,
-          including a Dell XPS 15, and use the Dell Canvas 27 pen display to sketch
-          ideas and annotate images.</p>
-        <p>For podcasts and video demonstrations, we have a Blue Yeti X microphone,
-          a Logitech Brio 4K webcam, Bose noise-cancelling headphones and a green screen.</p>
+        <p>Students work together at a shared table in room 108 of Fresno State’s
+          Grosse Industrial Technology building.</p>
+        <dl>
+          <dt>Laptops</dt>
+          <dd>Lab laptops include a Dell XPS 15 with an Intel Core i9-9980HK
+            processor and 32 GB of DDR4 RAM</dd>
+          <dt>Monitors</dt>
+          <dd>Dell UltraSharp 27-inch 4K USB-C, Dell P2725H 27-inch
+            and Dell P2419HC 24-inch USB-C monitors</dd>
+          <dt>Pen display</dt>
+          <dd>Dell Canvas 27 (KV2718D) for drawing and annotating images</dd>
+          <dt>Podcast audio</dt>
+          <dd>Blue Yeti X microphone and Bose noise-cancelling headphones</dd>
+          <dt>Video</dt>
+          <dd>Logitech Brio 4K webcam and green screen</dd>
+        </dl>
       </div>
     </section>
   </main>
