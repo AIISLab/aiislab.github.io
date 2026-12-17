@@ -25,19 +25,21 @@
       margin: 0;
     }
     .intro p { color: var(--muted); font-size: 0.96rem; }
-    .overview { font-size: clamp(1rem, 1.45vw, 1.1rem); line-height: 1.65; }
-    .research-images {
+    .research { display: grid; grid-template-columns: 62% 1fr; gap: 1.25rem 4%; }
+    .overview { font-size: 1.04rem; line-height: 1.65; }
+    .photos {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: clamp(0.25rem, 1vw, 0.85rem);
-      margin: 1.5rem 0 1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
     }
-    .research-images img {
+    .photos img {
+      display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 3 / 2;
+      aspect-ratio: 1;
       object-fit: cover;
     }
+    .projects { margin-top: 0.8rem; }
     summary {
       width: fit-content;
       padding: 0.3rem 0;
@@ -87,13 +89,15 @@
     .join a { overflow-wrap: anywhere; }
     @media (width < 56rem) {
       main { max-width: 43rem; }
+      .research { grid-template-columns: 1fr; }
+      .photos img { aspect-ratio: 2.6; }
       .funding { grid-template-columns: 30% 1fr; }
       .talks, .join { grid-template-columns: 1fr; }
     }
     @media (width < 40rem) {
       .intro { flex-direction: column; }
       .intro p { font-size: 0.9rem; text-wrap: balance; }
-      .research-images img { aspect-ratio: 1; }
+      .photos img { aspect-ratio: 1.7; }
       .projects dl { grid-template-columns: 1fr; gap: 0.1rem; }
       dd + dt { margin-top: 0.7rem; }
       .funding { grid-template-columns: 1fr; padding: 1.25rem; }
@@ -120,18 +124,16 @@
       <p>Lab founder and director <a href="https://www.apanagopoulos.com/">Thanos Panagopoulos</a></p>
     </div>
 
-    <p class="overview">At Fresno State, we study how people make decisions with AI and
-      when they can trust its predictions. In California’s Central Valley, for example,
-      we use thermal images of crops to help growers decide when to irrigate.
-      Our research also spans renewable energy forecasting, scientific simulation
-      and the use of AI to explore historical testimony.</p>
-
-    <div class="research-images">
-      <img src="energy.avif" width="556" height="526" alt="">
-      <img src="agriculture.avif" width="556" height="526" alt="">
-      <img src="discovery.avif" width="556" height="526" alt="">
-      <img src="preservation.avif" width="556" height="526" alt="">
-      <img src="society.avif" width="612" height="452" alt="">
+    <div class="research">
+      <p class="overview">At Fresno State, we study how people make decisions with AI and
+        when they can trust its predictions. In California’s Central Valley, we use
+        thermal images of crops to help growers decide when to irrigate. Our work
+        also spans renewable energy forecasting, scientific simulation and the use
+        of AI to explore historical testimony.</p>
+      <div class="photos">
+        <img src="agriculture.avif" width="556" height="526" alt="">
+        <img src="energy.avif" width="556" height="526" alt="">
+      </div>
     </div>
 
     <details class="projects" id="projects">
